@@ -15,5 +15,5 @@ A research pipeline on public biotech data where code, not a model, decides what
 - A deterministic verifier with 14 checks: every number in the prose must exist in the result, intervals must contain their estimates, randomness must be seeded, DOIs must resolve.
 - An exact re-run from a clean directory, diffed at rtol 1e-6.
 - Two reviewers from different model families, advisory only.
-- 40 pre-registered analyses over ChEMBL, PubChem, gnomAD, ClinicalTrials.gov and others.
+- 40 analyses so far (35 pre-registered) over ChEMBL, PubChem, gnomAD, ClinicalTrials.gov and others.
 - An offline mode that refuses any request not already in the cache, so a replay provably used the original inputs.
