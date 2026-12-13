@@ -1,4 +1,4 @@
-ML and applied cryptography. Most of my work is about making model output checkable after the fact: answers bound to signed receipts over Merkle-committed sources, solver results that ship with certificates a separate verifier replays, and inference under CKKS and two-party computation.
+ML and applied cryptography, focused on verifiable inference: model outputs bound to Ed25519-signed DSSE receipts over RFC 9162 Merkle commitments, LP/MILP optimality and infeasibility certificates checked in exact rational arithmetic, and private inference under CKKS and two-party computation.
 
 ### Selected work
 
