@@ -2,9 +2,9 @@ ML and applied cryptography, focused on verifiable inference: model outputs boun
 
 ### Selected work
 
-**[A Small Open Model for Public and Investment Decisions in Latin America](https://www.ladp.io/papers/a-small-open-model-for-public-decisions.pdf)** (paper, 53 pp., Nov 2026; [summary](https://www.ladp.io/en/insights/a-small-open-model-for-public-decisions))
+**[clara](https://github.com/0xcush/clara)**, with the paper [A Small Open Model for Public and Investment Decisions in Latin America](https://www.ladp.io/papers/a-small-open-model-for-public-decisions.pdf) (53 pp., Nov 2026)
 Qwen3.5-9B with LoRA, trained to take every figure from a tool over a content-addressed snapshot of World Bank and V-Dem data.
-- Each answer carries an Ed25519-signed DSSE receipt over RFC 9162 Merkle snapshots of its sources, checked by a verifier that shares no code with the producer.
+- Each answer carries an Ed25519-signed DSSE receipt over RFC 9162 Merkle snapshots of its sources, checked by a verifier that shares no code with the producer. Its test suite runs 2,335 tamper mutations against it.
 - Budget allocations come from a deterministic core; LP optima carry certificates checked in exact rational arithmetic.
 - 0.880 strict accuracy on 300 held-out items vs 0.597 for the base model and 0.893 for Claude Opus with the same tools (95% interval of the difference includes zero).
 - CKKS and two-party inference of a small classifier, measured on CPU.
