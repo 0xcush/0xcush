@@ -1,13 +1,16 @@
-I work on AI and cryptography, mostly where the two meet: local models that can act on a self-custodial wallet without being trusted with it.
+I build AI systems whose outputs can be checked, and the cryptography that does the checking: signed receipts, Merkle commitments, certificates that a separate verifier replays, and encrypted computation.
 
-### Work
+### Selected work
 
-- **[qvac-wdk-bridge](https://github.com/0xcush/qvac-wdk-bridge)**: wallet tools for on-device models, built on Tether's QVAC and WDK. The model proposes a transfer; deterministic code checks the shape, the policy and that the amount and recipient came from the user's own message; the user confirms; only then does the wallet sign. x402 payments go through a constrained EIP-3009 signer that refuses any other typed data. Zero runtime dependencies, 65 tests.
-- **[Atitlan.ai](https://github.com/0xcush/Atitlan.ai)**: an autonomous research loop, built on karpathy/autoresearch, pointed at Lake Atitlán in Guatemala, starting with satellite-based early warning for cyanobacteria blooms.
+**[A Small Open Model for Public and Investment Decisions in Latin America](https://www.ladp.io/papers/a-small-open-model-for-public-decisions.pdf)** (paper, 53 pp., Nov 2026; [summary](https://www.ladp.io/en/insights/a-small-open-model-for-public-decisions))
+A 9B open model (Qwen3.5-9B with LoRA) that takes every figure from a tool over a content-addressed snapshot of World Bank and V-Dem data.
+- Every answer carries an Ed25519-signed DSSE receipt over RFC 9162 Merkle snapshots of its sources. The verifier shares no code with the producer.
+- Budget allocations come from a deterministic core whose LP optima carry certificates checked in exact rational arithmetic.
+- 0.880 strict accuracy on 300 held-out items, against 0.597 for the base model and 0.893 for Claude Opus given the same tools (the 95% interval of the difference includes zero).
+- Also measures CKKS and two-party inference of a small classifier.
+- Trained on a shared public A100 testbed whose operators can read every session, so every output left it as age-encrypted files.
 
-### Upstream
-
-Bug reports and design proposals on [tetherto/qvac](https://github.com/tetherto/qvac/issues?q=is%3Aissue%20author%3A0xcush) and [tetherto/wdk](https://github.com/tetherto/wdk/issues/141), for example:
-
-- [qvac#6296](https://github.com/tetherto/qvac/issues/6296): LoRA fine-tuning through the REST API silently left the K and V adapters untrained above a 128-token context. Traced to the engine's attention path and confirmed on the adapter tensors.
-- [qvac#6297](https://github.com/tetherto/qvac/issues/6297): a context length that is not a multiple of 128 hit an engine assert and aborted the worker instead of returning a validation error.
+**[qvac-wdk-bridge](https://github.com/0xcush/qvac-wdk-bridge)**: lets a small on-device model operate a self-custodial wallet without being trusted with it.
+- The model proposes and deterministic code decides: amount and recipient must appear in the user's own message, then policy caps apply, then the user confirms, and only then does the wallet sign.
+- x402 payments go through a signer that accepts exactly one EIP-3009 authorization shape and refuses any other typed data.
+- Zero runtime dependencies, 65 tests.
