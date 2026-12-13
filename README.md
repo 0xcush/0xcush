@@ -1,11 +1,19 @@
-I build AI systems whose outputs can be checked, and the cryptography that does the checking: signed receipts, Merkle commitments, certificates that a separate verifier replays, and encrypted computation.
+ML and applied cryptography. Most of my work is about making model output checkable after the fact: answers bound to signed receipts over Merkle-committed sources, solver results that ship with certificates a separate verifier replays, and inference under CKKS and two-party computation.
 
 ### Selected work
 
 **[A Small Open Model for Public and Investment Decisions in Latin America](https://www.ladp.io/papers/a-small-open-model-for-public-decisions.pdf)** (paper, 53 pp., Nov 2026; [summary](https://www.ladp.io/en/insights/a-small-open-model-for-public-decisions))
-A 9B open model (Qwen3.5-9B with LoRA) that takes every figure from a tool over a content-addressed snapshot of World Bank and V-Dem data.
-- Every answer carries an Ed25519-signed DSSE receipt over RFC 9162 Merkle snapshots of its sources. The verifier shares no code with the producer.
-- Budget allocations come from a deterministic core whose LP optima carry certificates checked in exact rational arithmetic.
-- 0.880 strict accuracy on 300 held-out items, against 0.597 for the base model and 0.893 for Claude Opus given the same tools (the 95% interval of the difference includes zero).
-- Also measures CKKS and two-party inference of a small classifier.
-- Trained on a shared public A100 testbed whose operators can read every session, so every output left it as age-encrypted files.
+Qwen3.5-9B with LoRA, trained to take every figure from a tool over a content-addressed snapshot of World Bank and V-Dem data.
+- Each answer carries an Ed25519-signed DSSE receipt over RFC 9162 Merkle snapshots of its sources, checked by a verifier that shares no code with the producer.
+- Budget allocations come from a deterministic core; LP optima carry certificates checked in exact rational arithmetic.
+- 0.880 strict accuracy on 300 held-out items vs 0.597 for the base model and 0.893 for Claude Opus with the same tools (95% interval of the difference includes zero).
+- CKKS and two-party inference of a small classifier, measured on CPU.
+- Trained on a shared A100 testbed whose operators can read every session, so every output left it age-encrypted.
+
+**[verified-discovery](https://github.com/0xcush/verified-discovery)**
+A research pipeline on public biotech data where code, not a model, decides what is accepted.
+- A deterministic verifier with 14 checks: every number in the prose must exist in the result, intervals must contain their estimates, randomness must be seeded, DOIs must resolve.
+- An exact re-run from a clean directory, diffed at rtol 1e-6.
+- Two reviewers from different model families, advisory only.
+- 40 pre-registered analyses over ChEMBL, PubChem, gnomAD, ClinicalTrials.gov and others.
+- An offline mode that refuses any request not already in the cache, so a replay provably used the original inputs.
