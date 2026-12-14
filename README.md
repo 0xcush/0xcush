@@ -16,6 +16,12 @@ The receipt layer from Clara as a standalone package: an in-toto Statement v1 in
 - The verifier shares no code with the producer, enforced by an AST import test.
 - A tamper suite of 2,335 schema-derived mutations: every one is rejected unless it re-signs a field only the signer asserts.
 
+### Notes
+
+- [What a signed answer receipt proves, and what it doesn't](notes/what-a-signed-answer-receipt-proves.md)
+
+### More
+
 **[verified-discovery](https://github.com/0xcush/verified-discovery)**
 A research pipeline on public biotech data where code, not a model, decides what is accepted.
 - A deterministic verifier with 14 checks: every number in the prose must exist in the result, intervals must contain their estimates, randomness must be seeded, DOIs must resolve.
