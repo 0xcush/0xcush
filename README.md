@@ -10,6 +10,12 @@ Qwen3.5-9B with LoRA, trained to take every figure from a tool over a content-ad
 - CKKS and two-party inference of a small classifier, measured on CPU.
 - Trained on a shared A100 testbed whose operators can read every session, so every output left it age-encrypted.
 
+**[clara-receipts](https://github.com/0xcush/clara-receipts)**
+The receipt layer from Clara as a standalone package: an in-toto Statement v1 in a DSSE envelope, signed with Ed25519, binding an answer to RFC 9162 inclusion proofs for each cited chunk, the model and adapter digests, the code commit and the solver's inputs, outputs and certificates.
+- Strict RFC 8785 canonical JSON and RFC 9162 inclusion checking, both tested against external vectors.
+- The verifier shares no code with the producer, enforced by an AST import test.
+- A tamper suite of 2,335 schema-derived mutations: every one is rejected unless it re-signs a field only the signer asserts.
+
 **[verified-discovery](https://github.com/0xcush/verified-discovery)**
 A research pipeline on public biotech data where code, not a model, decides what is accepted.
 - A deterministic verifier with 14 checks: every number in the prose must exist in the result, intervals must contain their estimates, randomness must be seeded, DOIs must resolve.
