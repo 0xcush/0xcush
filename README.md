@@ -16,6 +16,12 @@ The receipt layer from Clara as a standalone package: an in-toto Statement v1 in
 - The verifier shares no code with the producer, enforced by an AST import test.
 - A tamper suite of 2,335 schema-derived mutations: every one is rejected unless it re-signs a field only the signer asserts.
 
+**[futuros-platform](https://github.com/0xcush/futuros-platform)**
+An open data layer for 25 Latin American countries in which the build fails if a rendered number has no citation id. The same baked indicator files (260, no query database) serve a static site, a versioned OpenAPI 3.1 API and an MCP server.
+- Sources whose licence forbids redistribution are cite-only; a gate fails the build if a baked value names one, has no citation, or is marked synthesised.
+- The chat assistant compares every quoted value with its tool results before replying. Web text is sanitised and fenced so it cannot carry a corpus citation.
+- A pre-registered 2x2 evaluation (prereg hash in the repo), blinded judges from two other model families, Holm-Bonferroni over a 17-test primary family. 707 rows scored, 10 unscorable rows dropped and counted.
+
 ### Notes
 
 - [What a signed answer receipt proves, and what it doesn't](notes/what-a-signed-answer-receipt-proves.md)
