@@ -1,7 +1,6 @@
 # What a signed answer receipt proves, and what it doesn't
 
-*December 2026. Code: [clara-receipts](https://github.com/0xcush/clara-receipts). Context: the
-[Clara paper](https://www.ladp.io/papers/a-small-open-model-for-public-decisions.pdf), §6.*
+*December 2026.*
 
 Clara answers budget and policy questions with a small model that is not allowed to produce a figure of its
 own. Every number comes from a tool call over a snapshot of World Bank and V-Dem data, or from a
