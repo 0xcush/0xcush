@@ -8,10 +8,6 @@ An open data layer for 25 Latin American countries in which the build fails if a
 - The chat assistant compares every quoted value with its tool results before replying. Web text is sanitised and fenced so it cannot carry a corpus citation.
 - A pre-registered 2x2 evaluation (prereg hash in the repo), blinded judges from two other model families, Holm-Bonferroni over a 17-test primary family. 707 rows scored, 10 unscorable rows dropped and counted.
 
-### Notes
-
-- [What a signed answer receipt proves, and what it doesn't](notes/what-a-signed-answer-receipt-proves.md)
-
 ### More
 
 **[verified-discovery](https://github.com/0xcush/verified-discovery)**
